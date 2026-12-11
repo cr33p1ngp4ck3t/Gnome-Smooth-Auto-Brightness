@@ -46,18 +46,18 @@ Smooth cosine transitions, asymmetric smoothing, manual lux hold bands, adaptive
 
 A lightweight GNOME Shell extension for laptops with an ambient light sensor (`iio-sensor-proxy`). It replaces GNOME's aggressive built-in auto-brightness with smooth, predictable, Windows-like adaptive curves, hysteresis, manual lux hold bands, and native Quick Settings slider synchronization.
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 | :--- | :--- |
-| 🎚️ **100% Quick Settings Slider Sync** | Drives `Main.brightnessManager.globalScale` directly inside GNOME Shell so the Quick Settings slider and OSD always stay in sync with screen brightness. |
-| 🌊 **Smooth & Non-Aggressive** | Asymmetric exponential smoothing (faster when brightening, gentler when dimming), dual brightness/lux deadbands, and an accelerated cosine ease-in-out glide (`<= 3s`). |
-| ✋ **Manual Override Lux Hold Band** | Adjusting the slider or brightness keys locks auto-brightness until ambient light moves outside a configurable `[lux_min, lux_max]` threshold around your current environment. |
-| 🧠 **Adaptive Learning** | Learns your preferred brightness at each light level from manual adjustments (includes a Preferences GUI button to reset learned points). |
-| 🔋 **Environment Aware** | Scales brightness on battery (`org.freedesktop.UPower`) and caps brightness while Night Light is active (`org.gnome.SettingsDaemon.Color`). |
-| ❄️ **Zero-Layering Friendly** | Pure GJS + GSettings extension — works cleanly on Fedora Silverblue and other immutable distributions without package layering. |
+| **100% Quick Settings Slider Sync** | Drives `Main.brightnessManager.globalScale` directly inside GNOME Shell so the Quick Settings slider and OSD always stay in sync with screen brightness. |
+| **Smooth & Non-Aggressive** | Asymmetric exponential smoothing (faster when brightening, gentler when dimming), dual brightness/lux deadbands, and an accelerated cosine ease-in-out glide (`<= 3s`). |
+| **Manual Override Lux Hold Band** | Adjusting the slider or brightness keys locks auto-brightness until ambient light moves outside a configurable `[lux_min, lux_max]` threshold around your current environment. |
+| **Adaptive Learning** | Learns your preferred brightness at each light level from manual adjustments (includes a Preferences GUI button to reset learned points). |
+| **Environment Aware** | Scales brightness on battery (`org.freedesktop.UPower`) and caps brightness while Night Light is active (`org.gnome.SettingsDaemon.Color`). |
+| **Zero-Layering Friendly** | Pure GJS + GSettings extension — works cleanly on Fedora Silverblue and other immutable distributions without package layering. |
 
-## 📸 Screenshots
+## Screenshots
 
 <table>
   <tr>
@@ -74,12 +74,12 @@ A lightweight GNOME Shell extension for laptops with an ambient light sensor (`i
   </tr>
 </table>
 
-## 📋 Requirements
+## Requirements
 
 - **GNOME Shell** `49`, `50`, or `51`
 - **`iio-sensor-proxy`** running with a working ambient light sensor (`net.hadess.SensorProxy`)
 
-## 🚀 Installation
+## Installation
 
 Clone the repository and run the install script:
 
@@ -98,7 +98,7 @@ Then enable the extension:
 gnome-extensions enable smooth-auto-brightness@cr33p1ngp4ck3t.github.com
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 Open **Extension Manager** or launch the preferences dialog directly:
 
@@ -113,7 +113,7 @@ Available settings:
 - **Smart Overrides:** Adaptive learning toggle (with reset) and manual hold lux margins
 - **Compatibility:** GNOME's built-in `ambient-enabled` compatibility toggle
 
-## 📦 Packaging for extensions.gnome.org
+## Packaging for extensions.gnome.org
 
 Build a distributable extension archive:
 
