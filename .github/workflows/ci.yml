@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install GLib schema compiler
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-bin
+      - name: Validate metadata, GSchema, and shell scripts
+        run: |
+          EXT_DIR="extension/smooth-auto-brightness@cr33p1ngp4ck3t.github.com"
+          python3 -m json.tool "$EXT_DIR/metadata.json" >/dev/null
+          glib-compile-schemas --strict --dry-run "$EXT_DIR/schemas"
+          bash -n scripts/install.sh scripts/uninstall.sh scripts/pack.sh
+      - name: Check JS syntax
+        run: |
+          EXT_DIR="extension/smooth-auto-brightness@cr33p1ngp4ck3t.github.com"
+          python3 - <<'PY'
+          import pathlib, subprocess
+          ext_dir = pathlib.Path("extension/smooth-auto-brightness@cr33p1ngp4ck3t.github.com")
+          for js in sorted(ext_dir.glob("*.js")):
+              cleaned = "".join(
+                  line for line in js.read_text().splitlines(keepends=True)
+                  if "gi://" not in line and "resource://" not in line
+              )
+              tmp = pathlib.Path(f"/tmp/ci_{js.name}.mjs")
+              tmp.write_text(cleaned)
+              subprocess.run(["node", "--check", str(tmp)], check=True)
+          PY

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-bin zip
+      - name: Build extension bundle
+        run: |
+          UUID="smooth-auto-brightness@cr33p1ngp4ck3t.github.com"
+          EXT_DIR="extension/${UUID}"
+          glib-compile-schemas "${EXT_DIR}/schemas"
+          (cd "${EXT_DIR}" && zip -r "../../${UUID}.shell-extension.zip" .)
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          UUID="smooth-auto-brightness@cr33p1ngp4ck3t.github.com"
+          gh release create "${GITHUB_REF_NAME}" \
+            "${UUID}.shell-extension.zip" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
