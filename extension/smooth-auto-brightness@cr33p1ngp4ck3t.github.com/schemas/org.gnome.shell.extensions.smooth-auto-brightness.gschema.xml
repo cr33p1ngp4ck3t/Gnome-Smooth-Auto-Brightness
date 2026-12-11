@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.smooth-auto-brightness"
+          path="/org/gnome/shell/extensions/smooth-auto-brightness/">
+
+    <key name="min-brightness" type="i">
+      <range min="5" max="80"/>
+      <default>15</default>
+      <summary>Minimum brightness percentage</summary>
+    </key>
+
+    <key name="max-brightness" type="i">
+      <range min="20" max="100"/>
+      <default>100</default>
+      <summary>Maximum brightness percentage</summary>
+    </key>
+
+    <key name="hysteresis-percent" type="i">
+      <range min="1" max="20"/>
+      <default>4</default>
+      <summary>Minimum brightness delta before changing</summary>
+    </key>
+
+    <key name="lux-hysteresis-ratio" type="d">
+      <range min="0.02" max="0.80"/>
+      <default>0.12</default>
+      <summary>Minimum relative lux change before updating</summary>
+    </key>
+
+    <key name="ema-alpha-up" type="d">
+      <range min="0.05" max="1.0"/>
+      <default>0.35</default>
+      <summary>Smoothing factor when ambient light increases</summary>
+    </key>
+
+    <key name="ema-alpha-down" type="d">
+      <range min="0.05" max="1.0"/>
+      <default>0.20</default>
+      <summary>Smoothing factor when ambient light decreases</summary>
+    </key>
+
+    <key name="poll-interval-sec" type="d">
+      <range min="0.2" max="10.0"/>
+      <default>1.0</default>
+      <summary>Sensor polling interval in seconds</summary>
+    </key>
+
+    <key name="max-ramp-duration-sec" type="d">
+      <range min="0.4" max="6.0"/>
+      <default>3.0</default>
+      <summary>Maximum transition duration in seconds</summary>
+    </key>
+
+    <key name="ramp-tick-ms" type="i">
+      <range min="16" max="250"/>
+      <default>40</default>
+      <summary>Animation frame interval in milliseconds</summary>
+    </key>
+
+    <key name="manual-lux-margin-ratio" type="d">
+      <range min="0.05" max="2.0"/>
+      <default>0.45</default>
+      <summary>Relative lux threshold around a manual override</summary>
+    </key>
+
+    <key name="manual-lux-min-delta" type="d">
+      <range min="2.0" max="100.0"/>
+      <default>15.0</default>
+      <summary>Minimum lux margin around a manual override</summary>
+    </key>
+
+    <key name="learn-mode" type="b">
+      <default>true</default>
+      <summary>Learn preferred brightness levels from manual adjustments</summary>
+    </key>
+
+    <key name="ac-multiplier" type="d">
+      <range min="0.5" max="1.2"/>
+      <default>1.0</default>
+      <summary>Brightness multiplier on AC power</summary>
+    </key>
+
+    <key name="battery-multiplier" type="d">
+      <range min="0.4" max="1.0"/>
+      <default>0.85</default>
+      <summary>Brightness multiplier on battery power</summary>
+    </key>
+
+    <key name="night-light-max-brightness" type="i">
+      <range min="15" max="100"/>
+      <default>75</default>
+      <summary>Maximum brightness percentage while Night Light is active</summary>
+    </key>
+
+    <key name="base-curve" type="s">
+      <default>'[[0,15],[5,22],[25,35],[100,52],[300,70],[800,88],[2000,100]]'</default>
+      <summary>JSON array of [lux, brightness_%] base curve control points</summary>
+    </key>
+
+    <key name="learned-points" type="s">
+      <default>'[]'</default>
+      <summary>JSON array of learned [lux, brightness_%] points</summary>
+    </key>
+
+  </schema>
+</schemalist>

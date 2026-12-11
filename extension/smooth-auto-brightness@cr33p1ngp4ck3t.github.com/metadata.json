@@ -1,0 +1,13 @@
+{
+  "name": "Smooth Auto Brightness",
+  "description": "Windows-like smooth adaptive auto-brightness for GNOME 49+ with slider sync, asymmetric smoothing, hysteresis, manual lux hold bands, AC/battery scaling, and Night Light capping.",
+  "uuid": "smooth-auto-brightness@cr33p1ngp4ck3t.github.com",
+  "settings-schema": "org.gnome.shell.extensions.smooth-auto-brightness",
+  "url": "https://github.com/cr33p1ngp4ck3t/gnome-smooth-auto-brightness",
+  "shell-version": [
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1
+}
